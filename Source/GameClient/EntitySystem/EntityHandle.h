@@ -2,7 +2,7 @@
 
 #include <CS2/Classes/EntitySystem/CEntityHandle.h>
 #include <GameClient/EntitySystem/EntitySystem.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 template <typename HookContext>
 class EntityHandle {
@@ -17,14 +17,14 @@ public:
     {
         if (auto&& entity = hookContext.template make<EntitySystem>().getEntityFromHandle2(handle)) {
             onGet();
-            return utils::lvalue<decltype(entity)>(entity);
+            return VALUE_OR_REF(entity);
         }
 
         handle = init();
         auto&& entity = hookContext.template make<EntitySystem>().getEntityFromHandle2(handle);
         if (entity)
             onGet();
-        return utils::lvalue<decltype(entity)>(entity);
+        return VALUE_OR_REF(entity);
     }
 
 private:

@@ -2,7 +2,7 @@
 
 #include "BombPlantAlertPanelParams.h"
 #include <GameClient/Panorama/PanoramaUiEngine.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 template <typename HookContext>
 class BombPlantAlertPanelFactory {
@@ -33,7 +33,7 @@ public:
   panel.style.backgroundImgOpacity = '0.04';
 })();
 )");
-        return utils::lvalue<decltype(container)>(container);
+        return VALUE_OR_REF(container);
     }
 
     decltype(auto) createBombsiteIconPanel(auto&& containerPanel, const char* imageUrl) const
@@ -46,7 +46,7 @@ public:
         auto&& uiPanel = imagePanel.uiPanel();
         uiPanel.setAlign(kAlignment);
         uiPanel.setMargin(kMargin);
-        return utils::lvalue<decltype(uiPanel)>(uiPanel);
+        return VALUE_OR_REF(uiPanel);
     }
 
     decltype(auto) createTimerPanel(auto&& containerPanel) const
@@ -60,7 +60,7 @@ public:
         panel.setAlign(kAlignment);
         panel.setMargin(kMargin);
         panel.setTextAlign(kTextAlign);
-        return utils::lvalue<decltype(panel)>(panel);
+        return VALUE_OR_REF(panel);
     }
 
 private:

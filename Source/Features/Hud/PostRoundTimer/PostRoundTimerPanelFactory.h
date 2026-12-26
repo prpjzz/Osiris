@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "PostRoundTimerPanelParams.h"
 
@@ -19,7 +19,7 @@ public:
         auto&& panel = hookContext.panelFactory().createPanel(parentPanel).uiPanel();
         panel.setWidth(kWidth);
         panel.setHeight(kHeight);
-        return utils::lvalue<decltype(panel)>(panel);
+        return VALUE_OR_REF(panel);
     }
 
     decltype(auto) createCountdownTextPanel(auto&& parentPanel) const
@@ -31,7 +31,7 @@ public:
         panel.setMixBlendMode(kMixBlendMode);
         panel.setFont(kFont);
         panel.setTextAlign(kTextAlign);
-        return utils::lvalue<decltype(panel)>(panel);
+        return VALUE_OR_REF(panel);
     }
 
 private:

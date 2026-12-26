@@ -13,7 +13,7 @@
 #include <Features/Visuals/PlayerInfoInWorld/PlayerInfoPanelTypes.h>
 #include <GameClient/Panorama/PanelHandle.h>
 #include <GameClient/Panorama/PanoramaUiPanel.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "InWorldPanelIndex.h"
 #include "InWorldPanelListEntry.h"
@@ -48,10 +48,10 @@ public:
     [[nodiscard]] decltype(auto) getNextSoundVisualizationPanel() const noexcept
     {
         if (auto&& existingPanel = getNextExistingPanel(state().soundVisualizationPanelListHeads[SoundVisualizationPanelTypes::indexOf<Type>()], perHookState().lastUsedSoundVisualizationPanelIndexes[SoundVisualizationPanelTypes::indexOf<Type>()]))
-            return utils::lvalue<decltype(existingPanel)>(existingPanel);
+            return VALUE_OR_REF(existingPanel);
         auto&& newPanel = createSoundVisualizationPanel<Type>(getOrCreateContainerPanel());
         registerNewPanel(state().soundVisualizationPanelListHeads[SoundVisualizationPanelTypes::indexOf<Type>()], perHookState().lastUsedSoundVisualizationPanelIndexes[SoundVisualizationPanelTypes::indexOf<Type>()]);
-        return utils::lvalue<decltype(newPanel)>(newPanel);
+        return VALUE_OR_REF(newPanel);
     }
 
     void hideUnusedPanels() const noexcept
@@ -95,8 +95,8 @@ private:
     template <typename Type>
     [[nodiscard]] decltype(auto) createSoundVisualizationPanel(auto&& parent) const noexcept
     {
-        return hookContext.template make<SoundVisualizationPanelFactory>(*static_cast<cs2::CUIPanel*>(parent))
-            .createSoundVisualizationPanel(Type::soundVisualizationPanelProperties());
+        return hookContext.template make<SoundVisualizationPanelFactory>()
+            .createSoundVisualizationPanel(parent, Type::soundVisualizationPanelProperties());
     }
 
     [[nodiscard]] decltype(auto) createPlayerInfoPanel(auto&& parent) const noexcept
@@ -104,7 +104,7 @@ private:
         auto&& factory = hookContext.template make<PlayerInfoInWorldPanelFactory>();
         auto&& containerPanel = factory.createContainerPanel(parent);
         createPanels(std::type_identity<PlayerInfoPanelTypes<HookContext>>{}, factory, containerPanel);
-        return utils::lvalue<decltype(containerPanel)>(containerPanel);
+        return VALUE_OR_REF(containerPanel);
     }
 
     template <typename... PanelTypes>
@@ -131,7 +131,7 @@ private:
                 activatePanel(panel);
                 nextPanelEntry.markPanelActive();
             }
-            return utils::lvalue<decltype(panel)>(panel);
+            return VALUE_OR_REF(panel);
         }
         return hookContext.template make<PanoramaUiPanel>(nullptr);
     }

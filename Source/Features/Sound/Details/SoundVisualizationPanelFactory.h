@@ -8,23 +8,22 @@
 #include <CS2/Panorama/StyleEnums.h>
 #include <GameClient/Panorama/PanelAlignmentParams.h>
 #include <GameClient/Panorama/PanelShadowParams.h>
-#include <Utils/Lvalue.h>
+#include <Utils/ValueOrRef.h>
 
 #include "SoundVisualizationPanelProperties.h"
 
 template <typename HookContext>
 class SoundVisualizationPanelFactory {
 public:
-    SoundVisualizationPanelFactory(HookContext& hookContext, cs2::CUIPanel& parentPanel) noexcept
+    SoundVisualizationPanelFactory(HookContext& hookContext) noexcept
         : hookContext{hookContext}
-        , parentPanel{parentPanel}
     {
     }
 
-    [[nodiscard]] decltype(auto) createSoundVisualizationPanel(const SoundVisualizationPanelProperties& properties) const noexcept
+    [[nodiscard]] decltype(auto) createSoundVisualizationPanel(auto&& parentPanel, const SoundVisualizationPanelProperties& properties) const noexcept
     {
         auto&& panelFactory = hookContext.panelFactory();
-        auto&& containerPanel = panelFactory.createPanel(&parentPanel).uiPanel();
+        auto&& containerPanel = panelFactory.createPanel(parentPanel).uiPanel();
 
         containerPanel.setWidth(cs2::CUILength::pixels(kWidth));
         containerPanel.setHeight(cs2::CUILength::pixels(kHeight));
@@ -37,7 +36,7 @@ public:
         }
 
         applyStyleToImagePanel(panelFactory.createImagePanel(containerPanel), properties);
-        return utils::lvalue<decltype(containerPanel)>(containerPanel);
+        return VALUE_OR_REF(containerPanel);
     }
 
 private:
@@ -71,5 +70,4 @@ private:
     static constexpr auto kHeight{256};
 
     HookContext& hookContext;
-    cs2::CUIPanel& parentPanel;
 };

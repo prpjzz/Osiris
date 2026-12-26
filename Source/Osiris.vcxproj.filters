@@ -841,7 +841,7 @@
     <ClInclude Include="MemoryAllocation\MemoryAllocatorBaseImpl.h">
       <Filter>MemoryAllocation</Filter>
     </ClInclude>
-    <ClInclude Include="Utils\Lvalue.h">
+    <ClInclude Include="Utils\ValueOrRef.h">
       <Filter>Utils</Filter>
     </ClInclude>
     <ClInclude Include="Common\Visibility.h">
@@ -1905,6 +1905,9 @@
     </ClInclude>
     <ClInclude Include="Platform\PlatformMemory.h">
       <Filter>Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="Features\Hud\DefusingAlert\DefusingAlertPanelFactory.h">
+      <Filter>Features\Hud\DefusingAlert</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
